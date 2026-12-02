@@ -1,0 +1,317 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Truck-art ornament accents */
+  --truck-yellow: #FFC300;
+  --truck-vermilion: #E63B2E;
+  --truck-blue: #1F4FD1;
+  --truck-emerald: #00A86B;
+  --truck-magenta: #E0218A;
+  --truck-turquoise: #12B3B3;
+  --truck-marigold: #FF8C1A;
+  --truck-chrome: #C9CED6;
+
+  /* Material 3 Light Tonal Surfaces (Warm Ivory Civic Palette) */
+  --md-surface: #FDF9F0;
+  --md-surface-container-lowest: #FFFFFF;
+  --md-surface-container-low: #F8F2E4;
+  --md-surface-container: #F2EAD9;
+  --md-surface-container-high: #ECE2CE;
+  --md-surface-container-highest: #E5DAC3;
+
+  --md-primary: #1F4FD1;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #DCE4FF;
+  --md-on-primary-container: #0A256E;
+
+  --md-secondary-container: #FFE694;
+  --md-on-secondary-container: #261B00;
+
+  --md-tertiary: #0B7A55;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #CBEFE0;
+  --md-on-tertiary-container: #002114;
+
+  --md-outline: #7C7365;
+  --md-outline-variant: #D5CCB9;
+
+  /* Backwards-compatible aliases */
+  --surface-canvas: var(--md-surface);
+  --surface-panel: var(--md-surface-container-low);
+  --surface-panel-elevated: var(--md-surface-container-lowest);
+  --surface-border: var(--md-outline-variant);
+
+  /* Ink */
+  --ink-primary: #1C1917;
+  --ink-secondary: #443E38;
+  --ink-muted: #655D54; /* >= 5.5:1 on #F8F2E4 */
+
+  /* Semantic statuses (WCAG AA verified) */
+  --status-fulfilled: #0B7A55;
+  --status-fulfilled-bg: #D6F5E8;
+  --status-partial: #854E00;
+  --status-partial-accent: #D98A00;
+  --status-partial-bg: #FFF0CC;
+  --status-unfulfilled: #B8292F;
+  --status-unfulfilled-bg: #FDE4E4;
+  --status-unverified: #3F4A9E;
+  --status-unverified-bg: #E6E9FB;
+
+  --md-elevation-1: 0 1px 2px rgba(21, 17, 15, 0.06), 0 1px 3px 1px rgba(21, 17, 15, 0.04);
+  --md-elevation-2: 0 2px 6px 2px rgba(21, 17, 15, 0.07), 0 1px 2px rgba(21, 17, 15, 0.05);
+  --ornament-glow: none;
+}
+
+[data-theme="dark"] {
+  /* Material 3 Dark Tonal Surfaces ("Night Truck") */
+  --md-surface: #141210;
+  --md-surface-container-lowest: #0F0D0B;
+  --md-surface-container-low: #1D1A17;
+  --md-surface-container: #231F1B;
+  --md-surface-container-high: #2E2924;
+  --md-surface-container-highest: #3A332D;
+
+  --md-primary: #B4C5FF;
+  --md-on-primary: #0D2D87;
+  --md-primary-container: #1D3E9E;
+  --md-on-primary-container: #DCE4FF;
+
+  --md-secondary-container: #544000;
+  --md-on-secondary-container: #FFE694;
+
+  --md-tertiary: #6EE7B7;
+  --md-on-tertiary: #003824;
+  --md-tertiary-container: #065239;
+  --md-on-tertiary-container: #CBEFE0;
+
+  --md-outline: #988E80;
+  --md-outline-variant: #494138;
+
+  --surface-canvas: var(--md-surface);
+  --surface-panel: var(--md-surface-container-low);
+  --surface-panel-elevated: var(--md-surface-container);
+  --surface-border: var(--md-outline-variant);
+
+  --ink-primary: #F5EFE6;
+  --ink-secondary: #D9CFC0;
+  --ink-muted: #B1A595;
+
+  --status-fulfilled: #34D399;
+  --status-fulfilled-bg: #0D3527;
+  --status-partial: #FBBF24;
+  --status-partial-accent: #D98A00;
+  --status-partial-bg: #3D2906;
+  --status-unfulfilled: #F87171;
+  --status-unfulfilled-bg: #3E1517;
+  --status-unverified: #9EB0FF;
+  --status-unverified-bg: #1D2450;
+
+  --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --md-elevation-2: 0 4px 10px rgba(0, 0, 0, 0.45);
+  --ornament-glow: drop-shadow(0 0 6px rgba(255, 195, 0, 0.25));
+}
+
+html {
+  background-color: var(--md-surface);
+  color: var(--ink-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* Urdu typography defaults */
+[lang="ur"] {
+  font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+  line-height: 2;
+}
+
+[lang="ur"] input,
+[lang="ur"] select,
+[lang="ur"] textarea,
+[lang="ur"] button {
+  line-height: 1.85;
+}
+
+.font-ur-display {
+  font-family: "Gulzar", "Noto Nastaliq Urdu", serif;
+  line-height: 1.85;
+}
+
+.font-ur-body {
+  font-family: "Noto Nastaliq Urdu", "Gulzar", serif;
+  line-height: 2;
+}
+
+.font-en-display {
+  font-family: "Bungee", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-en-display-inline {
+  font-family: "Bungee Inline", "Bungee", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material 3 Elevation & Cards */
+.m3-card-elevated {
+  background-color: var(--md-surface-container-low);
+  box-shadow: var(--md-elevation-1);
+}
+
+.m3-card-outlined {
+  background-color: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+}
+
+/* Focus visibility (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* Chamak-patti shimmer animation */
+@keyframes chamak-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.chamak-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.chamak-shimmer::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 45%;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 195, 0, 0.14),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.chamak-shimmer:hover::after,
+.chamak-shimmer:focus-visible::after {
+  opacity: 1;
+  animation: chamak-sweep 650ms ease-out forwards;
+}
+
+/* Jhalar gentle sway */
+@keyframes jhalar-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+.jhalar-bell {
+  transform-origin: top center;
+  animation: jhalar-sway 3.2s ease-in-out infinite;
+}
+
+/* Wheel spin for TruckLoader */
+@keyframes wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.truck-wheel-spin {
+  transform-origin: center;
+  animation: wheel-spin 2.2s linear infinite;
+}
+
+@keyframes truck-roll-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.truck-roll-in {
+  animation: truck-roll-in 420ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Brush stroke status stamp */
+@keyframes stamp-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+[dir="rtl"] .stamp-reveal-anim {
+  animation-name: stamp-reveal-rtl;
+}
+
+@keyframes stamp-reveal-rtl {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.stamp-reveal-anim {
+  animation: stamp-reveal 360ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.ornament-frame {
+  filter: var(--ornament-glow);
+}
+
+[data-lite="true"] *,
+[data-lite="true"] *::before,
+[data-lite="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-lite="true"] .ornament-heavy {
+  display: none !important;
+}
+
+[data-lite="true"] .ornament-frame {
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

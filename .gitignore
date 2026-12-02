@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+seed/*.local.*
+*.log
+playwright-report/
+test-results/
+.data/
+exports/
+tsconfig.tsbuildinfo

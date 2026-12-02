@@ -1,0 +1,68 @@
+name: Nightly Public Dataset Snapshot
+
+on:
+  schedule:
+    # 21:00 UTC = 02:00 PKT daily
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout manshoor app
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm and Node.js
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Checkout public manshoor-data archive repo (if configured)
+        if: ${{ vars.MANSHOOR_DATA_REPO != '' && secrets.MANSHOOR_DATA_TOKEN != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.MANSHOOR_DATA_REPO }}
+          token: ${{ secrets.MANSHOOR_DATA_TOKEN }}
+          path: manshoor-data
+
+      - name: Export public JSON + CSV snapshot
+        run: |
+          if [ -d manshoor-data ]; then
+            pnpm run export:snapshot -- --out=manshoor-data
+          else
+            pnpm run export:snapshot -- --out=exports/manshoor-data
+          fi
+
+      - name: Commit & push snapshot changes to manshoor-data
+        if: ${{ vars.MANSHOOR_DATA_REPO != '' && secrets.MANSHOOR_DATA_TOKEN != '' }}
+        working-directory: manshoor-data
+        run: |
+          git config user.name "manshoor-bot"
+          git config user.email "bot@manshoor.pk"
+          git add pledges.json pledges.csv evidence.csv status_changes.csv governments.json sectors.json CHANGELOG.md README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(snapshot): nightly public ledger export $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No snapshot changes today."
+          fi
+
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manshoor-public-snapshot
+          path: |
+            manshoor-data/**
+            exports/manshoor-data/**
+          if-no-files-found: ignore

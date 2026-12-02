@@ -1,0 +1,6 @@
+packages:
+  - "."
+
+allowBuilds:
+  tesseract.js: true
+  esbuild: true
